@@ -1,0 +1,228 @@
+@import url("https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500,600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap");
+@import url("https://api.fontshare.com/v2/css?f[]=clash-display@300,400,500,600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-deep:  #0F1115;
+  --bg-base:  #12141A;
+  --bg-raised: #161A22;
+  --panel:    #1B1F29;
+  --panel-light: #202532;
+
+  --accent:      #8B7FFF;
+  --accent-soft: #A594FD;
+
+  --text-primary:   #F5F7FA;
+  --text-secondary: #9CA3AF;
+  --text-muted:     #6B7280;
+
+  --space-personal:     #9B8AFB;
+  --space-professional: #5D7FA3;
+  --space-social:       #6FA7A1;
+  --space-creative:     #C9A46A;
+  --space-private:      #6E5A76;
+
+  --border:       rgba(255,255,255,0.06);
+  --border-hover: rgba(255,255,255,0.10);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.07);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.12); }
+
+/* Selection */
+::selection {
+  background: rgba(139, 127, 255, 0.25);
+  color: var(--text-primary);
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid rgba(139, 127, 255, 0.4);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Textarea / input resets */
+textarea, input {
+  font-family: inherit;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  resize: none;
+}
+
+textarea::placeholder, input::placeholder {
+  color: var(--text-muted);
+}
+
+/* ==================== MOUNTAIN HORIZON ==================== */
+.clip-path-mountain-1 {
+  clip-path: polygon(0% 100%, 0% 30%, 8% 35%, 15% 25%, 22% 40%, 30% 20%, 38% 45%, 45% 30%, 52% 50%, 60% 35%, 68% 55%, 75% 40%, 82% 60%, 90% 45%, 95% 55%, 100% 100%);
+}
+
+.clip-path-mountain-2 {
+  clip-path: polygon(0% 100%, 0% 50%, 10% 35%, 20% 55%, 30% 30%, 40% 50%, 50% 25%, 60% 45%, 70% 35%, 80% 55%, 90% 40%, 100% 60%, 100% 100%);
+}
+
+.clip-path-mountain-3 {
+  clip-path: polygon(0% 100%, 5% 60%, 15% 45%, 25% 65%, 35% 50%, 45% 70%, 55% 55%, 65% 75%, 75% 60%, 85% 80%, 95% 65%, 100% 100%);
+}
+
+/* Grain overlay */
+.grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 256px;
+}
+
+/* Subtle breathing animation for atmosphere */
+@keyframes atmosphere-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.95; }
+}
+
+/* Hero reveal mask - CSS-only cursor tracking */
+.reveal-mask {
+  --x: 50%;
+  --y: 50%;
+}
+
+.reveal-mask .reveal-inner {
+  clip-path: circle(180px at var(--x) var(--y));
+  transition: clip-path 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer utilities {
+  .text-primary   { color: var(--text-primary); }
+  .text-secondary { color: var(--text-secondary); }
+  .text-muted     { color: var(--text-muted); }
+
+  .bg-deep   { background: var(--bg-deep); }
+  .bg-base   { background: var(--bg-base); }
+  .bg-raised { background: var(--bg-raised); }
+  .bg-panel  { background: var(--panel); }
+
+  .border-subtle { border-color: var(--border); }
+  .border-hover  { border-color: var(--border-hover); }
+
+  .font-light-300 { font-weight: 300; }
+}
+
+/* From Uiverse.io by mrhyddenn */ 
+.scrolldown {
+  --color: #A48763;
+  --sizeX: 30px;
+  --sizeY: 50px;
+  position: relative;
+  width: var(--sizeX);
+  height: var(--sizeY);
+  border: calc(var(--sizeX) / 10) solid var(--color);
+  border-radius: 50px;
+  box-sizing: border-box;
+  margin-bottom: 16px;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 0.3s;
+}
+
+.scrolldown:hover {
+  opacity: 1;
+}
+
+.scrolldown::before {
+  content: "";
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  background-color: var(--color);
+  border-radius: 100%;
+  animation: scrolldown-anim 2s infinite;
+  box-sizing: border-box;
+  box-shadow: 0px -5px 3px 1px rgba(164, 135, 99, 0.4);
+}
+
+@keyframes scrolldown-anim {
+  0% {
+    opacity: 0;
+    height: 6px;
+  }
+  40% {
+    opacity: 1;
+    height: 10px;
+  }
+  80% {
+    transform: translate(0, 20px);
+    height: 10px;
+    opacity: 0;
+  }
+  100% {
+    height: 3px;
+    opacity: 0;
+  }
+}
+
+.chevrons {
+  padding: 6px 0 0 0;
+  margin-left: -3px;
+  margin-top: 48px;
+  width: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.chevrondown {
+  margin-top: -6px;
+  position: relative;
+  border: solid var(--color);
+  border-width: 0 3px 3px 0;
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+}
+
+.chevrondown:nth-child(odd) {
+  animation: pulse54012 500ms ease infinite alternate;
+}
+
+.chevrondown:nth-child(even) {
+  animation: pulse54012 500ms ease infinite alternate 250ms;
+}
+
+@keyframes pulse54012 {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.5;
+  }
+}
