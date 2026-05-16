@@ -13,7 +13,7 @@ export function AksScreenPreview({ progress }: Props) {
   const y = useTransform(progress, [0, 0.45], [12, -8]);
   const scale = useTransform(progress, [0, 0.45], [0.98, 1.02]);
 
-  const filter = useTransform(blur, (b) => `blur(${b}px)`);
+  const filter = useTransform(blur, (b) => `blur(${b}px) translateZ(0)`);
 
   return (
     <motion.div

@@ -1,12 +1,21 @@
 "use client";
 
-import { useRef, useCallback } from "react";
+import { useRef, useCallback, useEffect } from "react";
 import { motion } from "framer-motion";
 import { IconArrowDown } from "@tabler/icons-react";
 import Link from "next/link";
 
 export function CinematicHero() {
   const revealRef = useRef<HTMLDivElement>(null);
+  const rafId = useRef<number>(0);
+  const pendingPos = useRef<{ x: number; y: number } | null>(null);
+
+  // Clean up rAF on unmount
+  useEffect(() => {
+    return () => {
+      if (rafId.current) cancelAnimationFrame(rafId.current);
+    };
+  }, []);
 
   const handleMouseMove = useCallback((e: React.MouseEvent) => {
     if (!revealRef.current) return;
@@ -15,12 +24,28 @@ export function CinematicHero() {
     const x = ((e.clientX - rect.left) / rect.width) * 100;
     const y = ((e.clientY - rect.top) / rect.height) * 100;
 
-    revealRef.current.style.setProperty("--x", `${x}%`);
-    revealRef.current.style.setProperty("--y", `${y}%`);
+    // Store the latest position but only commit once per frame
+    pendingPos.current = { x, y };
+
+    if (!rafId.current) {
+      rafId.current = requestAnimationFrame(() => {
+        if (pendingPos.current && revealRef.current) {
+          revealRef.current.style.setProperty("--x", `${pendingPos.current.x}%`);
+          revealRef.current.style.setProperty("--y", `${pendingPos.current.y}%`);
+        }
+        rafId.current = 0;
+      });
+    }
   }, []);
 
   const handleMouseLeave = useCallback(() => {
     if (!revealRef.current) return;
+    // Cancel any pending frame and reset smoothly
+    if (rafId.current) {
+      cancelAnimationFrame(rafId.current);
+      rafId.current = 0;
+    }
+    pendingPos.current = null;
     revealRef.current.style.setProperty("--x", `50%`);
     revealRef.current.style.setProperty("--y", `50%`);
   }, []);

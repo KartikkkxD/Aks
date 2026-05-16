@@ -98,23 +98,33 @@ textarea::placeholder, input::placeholder {
 .grain-overlay {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
   background-size: 256px;
+  will-change: opacity;
+  contain: strict;
 }
 
-/* Subtle breathing animation for atmosphere */
 @keyframes atmosphere-breathe {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.95; }
 }
 
-/* Hero reveal mask - CSS-only cursor tracking */
+.animate-atmosphere-breathe {
+  will-change: opacity;
+  animation: atmosphere-breathe 8s ease-in-out infinite;
+}
+
+/* Hero reveal mask - GPU-composited mask-image */
 .reveal-mask {
   --x: 50%;
   --y: 50%;
 }
 
 .reveal-mask .reveal-inner {
-  clip-path: circle(180px at var(--x) var(--y));
-  transition: clip-path 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  -webkit-mask-image: radial-gradient(circle 180px at var(--x) var(--y), black 100%, transparent 100%);
+  mask-image: radial-gradient(circle 180px at var(--x) var(--y), black 100%, transparent 100%);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  will-change: mask-image, -webkit-mask-image;
+  transition: mask-image 0.08s linear, -webkit-mask-image 0.08s linear;
 }
 
 @layer utilities {
@@ -224,5 +234,32 @@ textarea::placeholder, input::placeholder {
   }
   to {
     opacity: 0.5;
+  }
+}
+
+/* ==================== PERFORMANCE OPTIMIZATIONS ==================== */
+
+/* GPU layer promotion for all motion-animated elements */
+[style*="transform"] {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Content visibility for off-screen sections — skip rendering until in viewport */
+section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 100vh;
+}
+
+/* Reduce motion for accessibility and battery */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .reveal-mask .reveal-inner {
+    transition: none !important;
   }
 }

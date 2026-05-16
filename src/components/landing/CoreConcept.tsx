@@ -21,6 +21,7 @@ const FadeInText = ({
       viewport={{ once: false, margin: "-10%" }}
       transition={{ duration: 1.2, delay, ease: [0.25, 0.1, 0.25, 1] }}
       className={className}
+      style={{ willChange: "transform, opacity, filter" }}
     >
       {text}
     </motion.div>
@@ -43,16 +44,19 @@ const JournalFragments = () => {
   const blur1 = useTransform(scrollYProgress, [0, 0.5, 1], [10, 0, 10]);
   const opacity = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0, 1, 1, 0]);
 
+  // Pre-compute filter as a MotionValue for GPU-optimized updates
+  const filter1 = useTransform(blur1, (b) => `blur(${b}px)`);
+
   return (
     <div ref={ref} className="absolute inset-0 pointer-events-none overflow-hidden z-0">
-      <motion.div style={{ y: y1, opacity, filter: `blur(${blur1}px)` }} className="absolute top-[20%] left-[10%] max-w-xs md:max-w-sm">
+      <motion.div style={{ y: y1, opacity, filter: filter1, willChange: "transform, opacity, filter" }} className="absolute top-[20%] left-[10%] max-w-xs md:max-w-sm">
          <div className="p-6 border border-[#5C5C5C]/10 bg-white/30 backdrop-blur-xl rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.03)]">
             <p className="text-xs text-[#A48763] uppercase tracking-widest mb-3 font-medium">Oct 14, 09:42 AM</p>
             <p className="text-lg text-[#5C5C5C] font-light leading-relaxed">A fleeting thought about the city, how the noise fades when you finally decide to stop listening...</p>
          </div>
       </motion.div>
 
-      <motion.div style={{ y: y2, opacity }} className="absolute top-[60%] right-[10%] max-w-[200px] md:max-w-[280px]">
+      <motion.div style={{ y: y2, opacity, willChange: "transform, opacity" }} className="absolute top-[60%] right-[10%] max-w-[200px] md:max-w-[280px]">
          <div className="p-5 border border-[#5C5C5C]/10 bg-white/20 backdrop-blur-md rounded-xl shadow-[0_8px_30px_rgba(0,0,0,0.02)]">
             <p className="text-[10px] text-[#A48763] uppercase tracking-widest mb-3 font-medium">Nov 02, 11:15 PM</p>
             <div className="w-full h-[2px] bg-[#5C5C5C]/10 rounded-full mb-3" />
@@ -60,7 +64,7 @@ const JournalFragments = () => {
          </div>
       </motion.div>
 
-      <motion.div style={{ y: y3, opacity }} className="absolute top-[30%] right-[25%] max-w-sm md:max-w-md">
+      <motion.div style={{ y: y3, opacity, willChange: "transform, opacity" }} className="absolute top-[30%] right-[25%] max-w-sm md:max-w-md">
          <div className="p-8 border border-[#5C5C5C]/5 bg-white/40 backdrop-blur-2xl rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.04)]">
             <p className="text-xs text-[#A48763] uppercase tracking-widest mb-4 font-medium">Dec 01, 06:30 AM</p>
             <p className="text-2xl text-[#1a1a1a] font-light leading-snug">The quietest hours are the only ones where you can truly hear yourself.</p>
@@ -137,6 +141,7 @@ const BehavioralAwareness = () => {
                   whileInView={{ opacity: 1, filter: "blur(0px)" }}
                   viewport={{ once: false, margin: "-20%" }}
                   transition={{ duration: 1.5, ease: "easeOut" }}
+                  style={{ willChange: "transform, opacity, filter" }}
                   className="relative w-full max-w-[400px] aspect-square border border-[#5C5C5C]/10 rounded-full bg-white/20 backdrop-blur-md overflow-hidden flex items-center justify-center shadow-[0_20px_60px_rgba(0,0,0,0.02)]"
                 >
                    {/* Layered transparent circles indicating patterns */}
